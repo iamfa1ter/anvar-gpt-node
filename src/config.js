@@ -3,12 +3,9 @@ const fs   = require('fs');
 const path = require('path');
 const os   = require('os');
 
-// Default key removed
-const _E = 'REMOVED';
-const _K = Buffer.from(_E, 'base64').toString('utf8');
 
 const DEFAULTS = {
-  apiKey:  _K,
+  apiKey:  process.env.OPENROUTER_API_KEY || '',
   model:   'openai/gpt-oss-120b',
   baseUrl: 'https://openrouter.ai/api/v1',
 };
